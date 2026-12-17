@@ -1,6 +1,5 @@
 from decimal import Decimal
 
-from src.transactions.transaction_factory import TransactionFactory
 from src.accounts.bank_account import BankAccount
 from src.accounts.premium_account import PremiumAccount
 from src.bank import Bank
@@ -8,6 +7,7 @@ from src.enums import Currency
 from src.models.client import Client
 from src.transactions.processor import TransactionProcessor
 from src.transactions.queue import TransactionQueue
+from src.transactions.transaction_factory import TransactionFactory
 
 
 def main():

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import matplotlib
 
+from src.accounts.investment_account import InvestmentAccount
+
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
@@ -55,8 +57,7 @@ class ReportBuilder:
         for account in accounts:
             currency = account.currency.value
 
-            balances[currency] = balances.get(currency, Decimal("0")) + account.balance
-
+            balances[currency] = balances.get(currency, Decimal("0")) + self._get_account_total_value(account)
         return {
             "generated_at": datetime.now(),
             "client_id": client.id,
@@ -72,6 +73,13 @@ class ReportBuilder:
                     "balance": account.balance,
                     "currency": account.currency.value,
                     "status": account.status.value,
+                    "investment_balance": (
+                        account.investment_balance if isinstance(account, InvestmentAccount) else None
+                    ),
+                    "portfolio_value": (
+                        account.total_portfolio_value if isinstance(account, InvestmentAccount) else None
+                    ),
+                    "total_value": self._get_account_total_value(account),
                 }
                 for account in accounts
             ],
@@ -172,6 +180,16 @@ class ReportBuilder:
         }
 
     @staticmethod
+    def _get_account_total_value(account) -> Decimal:
+        total = account.balance
+
+        if isinstance(account, InvestmentAccount):
+            total += account.investment_balance
+            total += account.total_portfolio_value
+
+        return total
+
+    @staticmethod
     def _serialize_transaction(transaction) -> dict:
         return {
             "id": transaction.id,
@@ -201,6 +219,43 @@ class ReportBuilder:
                 "balance": self.bank.get_total_balance(currency),
             }
         )
+
+    def export_to_text(
+        self,
+        report: dict,
+        filename: str = "report.txt",
+    ) -> Path:
+        path = self.output_dir / filename
+
+        lines = []
+
+        def format_data(data, indent=0):
+            prefix = " " * indent
+
+            if isinstance(data, dict):
+                for key, value in data.items():
+                    if isinstance(value, (dict, list)):
+                        lines.append(f"{prefix}{key}:")
+                        format_data(value, indent + 4)
+                    else:
+                        lines.append(f"{prefix}{key}: {value}")
+
+            elif isinstance(data, list):
+                for index, value in enumerate(data, start=1):
+                    lines.append(f"{prefix}{index}.")
+                    format_data(value, indent + 4)
+
+            else:
+                lines.append(f"{prefix}{data}")
+
+        format_data(report)
+
+        path.write_text(
+            "\n".join(lines),
+            encoding="utf-8",
+        )
+
+        return path
 
     def export_to_json(
         self,

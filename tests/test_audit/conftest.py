@@ -21,6 +21,7 @@ def audit_log(tmp_path):
 def risk_analyzer():
     return RiskAnalyzer()
 
+
 @pytest.fixture
 def client():
     return Client(

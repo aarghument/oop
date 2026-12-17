@@ -50,6 +50,9 @@ class SavingsAccount(BankAccount):
         if interest > 0:
             self.deposit(interest)
 
+    def apply_monthly_interest(self) -> None:
+        return self._apply_monthly_interest()
+
     def withdraw(self, amount: Decimal):
         self._validate_status()
 

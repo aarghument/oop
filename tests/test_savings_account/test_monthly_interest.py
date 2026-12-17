@@ -31,7 +31,7 @@ class TestMonthlyInterestActiveAccount:
             min_balance=Decimal("0"),
             interest_rate=Decimal(rate),
         )
-        account._apply_monthly_interest()
+        account.apply_monthly_interest()
 
         assert account._balance == Decimal(expected_balance)
 
@@ -48,7 +48,7 @@ class TestMonthlyInterestFrozenAccount:
     def test_monthly_interest(self, request, account_fixture, balance, rate, expectation):
         account = request.getfixturevalue(account_fixture)
         with expectation:
-            account._apply_monthly_interest()
+            account.apply_monthly_interest()
 
         assert account._balance == Decimal(balance)
 
@@ -65,6 +65,6 @@ class TestMonthlyInterestClosedAccount:
     def test_monthly_interest(self, request, account_fixture, balance, rate, expectation):
         account = request.getfixturevalue(account_fixture)
         with expectation:
-            account._apply_monthly_interest()
+            account.apply_monthly_interest()
 
         assert account._balance == Decimal(balance)

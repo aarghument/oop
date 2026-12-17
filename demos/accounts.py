@@ -35,7 +35,7 @@ def demonstrate_savings_account(owner: Client) -> None:
     account.withdraw(Decimal("5000"))
     print(f"Баланс после снятия: {account.balance}")
 
-    account._apply_monthly_interest()
+    account.apply_monthly_interest()
     print(f"Баланс после начисления процентов: {account.balance}")
 
     print(account.get_account_info())
@@ -128,7 +128,7 @@ def demonstrate_investment_account(owner: Client) -> None:
 
     account.withdraw(Decimal("10000"))
 
-    print(account.get_account_info(growth_rates=growth_rates))
+    print(account.get_account_info())
 
 
 def main() -> None:

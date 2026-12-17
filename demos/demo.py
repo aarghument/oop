@@ -2,7 +2,6 @@ from collections import Counter
 from decimal import Decimal
 from pprint import pprint
 
-from src.transactions.transaction_factory import TransactionFactory
 from src.accounts.bank_account import BankAccount
 from src.accounts.premium_account import PremiumAccount
 from src.accounts.savings_account import SavingsAccount
@@ -15,6 +14,7 @@ from src.reports.builder import ReportBuilder
 from src.transactions.processor import TransactionProcessor
 from src.transactions.queue import TransactionQueue
 from src.transactions.transaction import Transaction
+from src.transactions.transaction_factory import TransactionFactory
 
 
 def initialize_bank():
@@ -76,7 +76,6 @@ def generate_transactions(accounts):
 
     transactions = factory.create_batch(30)
 
-    # Недостаточно средств
     for account in accounts[:3]:
         transactions.append(
             Transaction(
@@ -87,7 +86,6 @@ def generate_transactions(accounts):
             )
         )
 
-    # Несуществующие счета
     for index in range(2):
         transactions.append(
             Transaction(
@@ -99,7 +97,6 @@ def generate_transactions(accounts):
             )
         )
 
-    # Крупные переводы новым получателям
     for index in range(3):
         transactions.append(
             Transaction(
@@ -111,7 +108,6 @@ def generate_transactions(accounts):
             )
         )
 
-    # Дополнительные частые операции
     for _ in range(2):
         transactions.append(
             Transaction(
@@ -164,7 +160,7 @@ def process_transactions(
 
         print(
             f"[{transaction.status.name}] "
-            f"{transaction.id[:8]} | "
+            f"{transaction.id} | "
             f"{transaction.type.value} | "
             f"{transaction.amount} "
             f"{transaction.currency.value}"
@@ -329,6 +325,10 @@ def generate_reports(report_builder, clients):
             report_builder.export_to_json(
                 report,
                 f"{name}.json",
+            ),
+            report_builder.export_to_text(
+                report,
+                f"{name}.txt",
             ),
             report_builder.export_to_csv(
                 report,

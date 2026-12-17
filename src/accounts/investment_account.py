@@ -169,9 +169,6 @@ class InvestmentAccount(BankAccount):
 
         return total_growth
 
-    def project_portfolio_value_in_year(self, growth_rates: dict[str, Decimal]) -> Decimal:
-        return self.total_portfolio_value + self.project_yearly_growth(growth_rates=growth_rates)
-
     def withdraw(self, amount: Decimal) -> None:
         self._validate_amount(amount)
         self._validate_status()
@@ -181,25 +178,26 @@ class InvestmentAccount(BankAccount):
 
         self._balance -= amount
 
-    def get_account_info(self, growth_rates: dict[str, Decimal]) -> str:
-        projected_growth = self.project_yearly_growth(growth_rates)
-
-        total_assets = self._balance + self._investment_balance + self.total_portfolio_value
+    def get_account_info(self) -> str:
+        total_assets = (
+                self._balance
+                + self._investment_balance
+                + self.total_portfolio_value
+        )
 
         return "\n".join(
             [
-                "Информация об инвестиционном счете:",
-                f"Тип счета: {type(self).__name__}",
-                f"Владелец: {self._owner}",
-                f"Номер счета: ****{self._account_number[-4:]}",
+                "Информация об инвестиционном счёте:",
+                f"Тип счёта: {type(self).__name__}",
+                f"Владелец: {self.owner}",
+                f"Номер счёта: ****{self._account_number[-4:]}",
                 f"Статус: {self.status}",
                 f"Основной баланс: {self._balance} {self._currency}",
-                f"Инвестиционный баланс: " f"{self._investment_balance} {self._currency}",
-                f"Общая стоимость активов: " f"{self.total_portfolio_value} {self._currency}",
-                f"Общие активы: {total_assets} {self._currency}",
-                f"Количество активов в портфеле: {len(self._portfolio)}",
-                f"Проектируемая годовая доходность: " f"{projected_growth:.2f} {self._currency}",
-                f"Валюта: {self._currency}",
+                f"Инвестиционный баланс: {self.investment_balance} {self._currency}",
+                f"Стоимость портфеля: {self.total_portfolio_value} {self._currency}",
+                f"Общий капитал: {total_assets} {self._currency}",
+                f"Количество активов: {len(self.portfolio)}",
+                f"Валюта: {self.currency}",
             ]
         )
 

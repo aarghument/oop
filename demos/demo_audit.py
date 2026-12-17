@@ -1,7 +1,6 @@
 from decimal import Decimal
 from pprint import pprint
 
-from src.transactions.transaction_factory import TransactionFactory
 from src.accounts.bank_account import BankAccount
 from src.audit.audit_log import AuditLog
 from src.audit.risk_analyzer import RiskAnalyzer
@@ -11,6 +10,7 @@ from src.models.client import Client
 from src.transactions.processor import TransactionProcessor
 from src.transactions.queue import TransactionQueue
 from src.transactions.transaction import Transaction
+from src.transactions.transaction_factory import TransactionFactory
 
 
 def main():

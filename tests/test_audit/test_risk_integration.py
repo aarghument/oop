@@ -2,8 +2,8 @@ from decimal import Decimal
 
 from src.enums import (
     Currency,
-    TransactionType,
     TransactionStatus,
+    TransactionType,
 )
 from src.transactions.transaction import Transaction
 
@@ -53,9 +53,7 @@ class TestRiskIntegration:
         assert len(suspicious) == 1
         assert suspicious[0].details["risk_level"] == "HIGH"
 
-        profile = audit_log.get_client_risk_profile(
-            account1.owner.id
-        )
+        profile = audit_log.get_client_risk_profile(account1.owner.id)
 
         assert profile["high_risk"] == 1
         assert profile["risk_level"] == "HIGH"
