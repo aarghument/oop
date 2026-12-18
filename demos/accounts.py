@@ -105,7 +105,7 @@ def demonstrate_investment_account(owner: Client) -> None:
         ),
     ]
 
-    print(account.get_account_info(growth_rates=growth_rates))
+    print(account.get_account_info())
 
     account.deposit(Decimal("10000"))
     account.transfer_to_investment(Decimal("100000"))

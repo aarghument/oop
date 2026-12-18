@@ -169,6 +169,9 @@ class InvestmentAccount(BankAccount):
 
         return total_growth
 
+    def project_portfolio_value_in_year(self, growth_rates: dict[str, Decimal]) -> Decimal:
+        return self.total_portfolio_value + self.project_yearly_growth(growth_rates=growth_rates)
+
     def withdraw(self, amount: Decimal) -> None:
         self._validate_amount(amount)
         self._validate_status()
